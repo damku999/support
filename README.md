@@ -1,45 +1,73 @@
-# Support [![Packagist License][badge_license]](LICENSE.md) [![For Laravel 8][badge_laravel]][link-github-repo]
+# Webmonks Support
 
-[![Github Workflow Status][badge_build]][link-github-status]
-[![Github Issues][badge_issues]][link-github-issues]
+Base classes and helpers shared by the Webmonks Laravel packages.
 
-[![Packagist][badge_package]][link-packagist]
-[![Packagist Release][badge_release]][link-packagist]
-[![Packagist Downloads][badge_downloads]][link-packagist]
+[![Version](https://img.shields.io/packagist/v/webmonks/support.svg?style=flat-square)](https://packagist.org/packages/webmonks/support)
+[![Downloads](https://img.shields.io/packagist/dt/webmonks/support.svg?style=flat-square)](https://packagist.org/packages/webmonks/support)
+![Laravel](https://img.shields.io/badge/Laravel-8%20to%2013-ff2d20?style=flat-square)
+![PHP](https://img.shields.io/badge/PHP-%5E7.3%7C%5E8.0-777bb4?style=flat-square)
 
-*By [Webmonks&copy;](http://www.webmonks.net/)*
+**Interactive guide:** open [`docs/index.html`](docs/index.html) in a browser, pick your Laravel version and copy the matching steps.
 
-Support package is a collection of helpers and tools for Laravel projects.
+## Versions
 
-Feel free to check out the [releases](https://github.com/damku999/support/releases), [license](LICENSE.md), and [contribution guidelines](CONTRIBUTING.md).
+| Laravel | PHP that Laravel supports | This package |
+|---|---|---|
+| 13 | 8.3 to 8.5 | Tested on PHP 8.5 |
+| 12 | 8.2 to 8.5 | Tested on PHP 8.4 |
+| 11 | 8.2 to 8.4 | Tested on PHP 8.2 |
+| 10 | 8.1 to 8.3 | Tested on PHP 8.1 |
+| 9 | 8.0 to 8.2 | Tested on PHP 8.0 |
+| 8 | 7.3 to 8.1 | Tested on PHP 7.4 |
 
-## Contribution
+Package PHP requirement: `^7.3|^8.0`. This package has no tests of its own. It is tested through the Laravel Log Viewer suite, which uses its console, provider and routing classes.
 
-Any ideas are welcome. Feel free to submit any issues or pull requests, please check the [contribution guidelines](CONTRIBUTING.md).
+## Setup
 
-## Security
+### 1. Install
 
-If you discover any security related issues, please email webmonks.in@gmail.com instead of using the issue tracker.
+Release 1.0 supports Laravel 8 only. Laravel 9 and newer need 1.1 or newer.
 
-## Credits
+```bash
+composer require webmonks/support
+```
 
-- [Webmonks][link-author]
-- [All Contributors][link-contributors]
+## Usage
 
-[badge_license]:   http://img.shields.io/packagist/l/webmonks/support.svg?style=flat-square
-[badge_laravel]:   https://img.shields.io/badge/Laravel-8.0-orange.svg?style=flat-square
-[badge_build]:     https://img.shields.io/github/workflow/status/webmonks/Support/run-tests?style=flat-square
-[badge_coverage]:  https://img.shields.io/scrutinizer/coverage/g/webmonks/Support.svg?style=flat-square
-[badge_quality]:   https://img.shields.io/scrutinizer/g/webmonks/Support.svg?style=flat-square
-[badge_insight]:   https://img.shields.io/sensiolabs/i/de0353dd-df17-4656-b9c0-1eea95aa30a2.svg?style=flat-square
-[badge_issues]:    https://img.shields.io/github/issues/webmonks/Support.svg?style=flat-square
-[badge_package]:   https://img.shields.io/badge/package-webmonks/support-blue.svg?style=flat-square
-[badge_release]:   https://img.shields.io/packagist/v/webmonks/support.svg?style=flat-square
-[badge_downloads]: https://img.shields.io/packagist/dt/webmonks/support.svg?style=flat-square
+<details>
+<summary><strong>What is inside</strong></summary>
 
-[link-author]:        https://github.com/damku999
-[link-github-repo]:   https://github.com/damku999/Support
-[link-github-status]: https://github.com/damku999/Support/actions
-[link-github-issues]: https://github.com/damku999/Support/issues
-[link-contributors]:  https://github.com/damku999/Support/graphs/contributors
-[link-packagist]:     https://packagist.org/packages/webmonks/support
+`Console\Command`, `Database\Migration`, `Database\PrefixedModel`, `Database\Seeder`, `Middleware\VerifyJsonRequest`, `Providers\PackageServiceProvider` and related providers, `Routing\RouteRegistrar`, `Stub` and `Validation\Rule`, all under `Webmonks\Support`.
+
+</details>
+
+<details>
+<summary><strong>Example: a route registrar</strong></summary>
+
+```php
+use Webmonks\Support\Routing\RouteRegistrar;
+
+class ReportRoutes extends RouteRegistrar
+{
+    public function map(): void
+    {
+        $this->prefix('reports')->name('reports.')->group(function () {
+            $this->get('/', [ReportController::class, 'index'])->name('index');
+        });
+    }
+}
+```
+
+</details>
+
+## About WebMonks Technologies
+
+<a href="https://webmonks.in"><img src="docs/webmonks-technologies.png" alt="WebMonks Technologies" height="48"></a>
+
+[WebMonks Technologies](https://webmonks.in) has built web apps, mobile apps and SaaS products since 2012, from Ahmedabad, India. Need help with a Laravel project? [Get in touch](https://webmonks.in) or email [info@webmonks.in](mailto:info@webmonks.in).
+
+Our other Laravel packages: [Laravel Log Viewer](https://github.com/damku999/LaraLogViewer), [Exception Email](https://github.com/damku999/excptionemail), [Exception Notifier](https://github.com/damku999/exception-notifier), [Laravel Odoo](https://github.com/damku999/laravelodoo), [Laravel 2FA](https://github.com/webmonks-technologies/laravel-2fa), [Laravel API Modules](https://github.com/damku999/laravel-api-modules).
+
+## License
+
+MIT. See [LICENSE.md](LICENSE.md).
