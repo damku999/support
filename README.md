@@ -10,6 +10,17 @@ Base classes and helpers shared by the Webmonks Laravel packages.
 
 **[Open the interactive guide](https://damku999.github.io/support/)** to pick your Laravel version and copy the matching steps.
 
+## Why this package
+
+Our Laravel Log Viewer needs these base classes on every Laravel version from 8 to 13. The original has a separate release for each Laravel version and stopped at 11.
+
+| | ARCANEDEV/Support | This package |
+|---|---|---|
+| Laravel versions | One per release, up to 11 | 8 to 13 in one release |
+| Features | The same base classes | The same base classes |
+
+This package adds no new features. Install it only if you need one release for several Laravel versions.
+
 ## Versions
 
 | Laravel | PHP that Laravel supports | This package |
@@ -21,7 +32,7 @@ Base classes and helpers shared by the Webmonks Laravel packages.
 | 9 | 8.0 to 8.2 | Tested on PHP 8.0 |
 | 8 | 7.3 to 8.1 | Tested on PHP 7.4 |
 
-Package PHP requirement: `^7.3|^8.0`. This package has no tests of its own. It is tested through the Laravel Log Viewer suite, which uses its console, provider and routing classes.
+Package PHP requirement: `^7.3|^8.0`. It has a small test suite, and the Laravel Log Viewer suite also uses its console, provider and routing classes.
 
 ## Setup
 
@@ -61,13 +72,17 @@ class ReportRoutes extends RouteRegistrar
 
 </details>
 
+## Credits
+
+Based on [Support](https://github.com/ARCANEDEV/Support) by ARCANEDEV (MIT). Almost all of the code is theirs. WebMonks keeps it working on newer Laravel versions.
+
 ## About WebMonks Technologies
 
 <a href="https://webmonks.in"><img src="docs/webmonks-technologies.png" alt="WebMonks Technologies" height="48"></a>
 
 [WebMonks Technologies](https://webmonks.in) has built web apps, mobile apps and SaaS products since 2015, from Ahmedabad, India. Need help with a Laravel project? [Get in touch](https://webmonks.in) or email [info@webmonks.in](mailto:info@webmonks.in).
 
-Our other Laravel packages: [Laravel Log Viewer](https://github.com/damku999/LaraLogViewer), [Exception Email](https://github.com/damku999/excptionemail), [Exception Notifier](https://github.com/damku999/exception-notifier), [Laravel Odoo](https://github.com/damku999/laravelodoo), [Laravel 2FA](https://github.com/webmonks-technologies/laravel-2fa), [Laravel API Modules](https://github.com/damku999/laravel-api-modules).
+Our other Laravel packages: [Laravel Log Viewer](https://github.com/damku999/LaraLogViewer), [Exception Email](https://github.com/damku999/excptionemail), [Exception Notifier](https://github.com/damku999/exception-notifier), [Laravel Odoo](https://github.com/damku999/laravelodoo), [Laravel 2FA](https://github.com/webmonks-technologies/laravel-2fa), [Laravel API Modules](https://github.com/damku999/laravel-api-modules), [India Toolkit](https://github.com/webmonks-technologies/india-toolkit), [Laravel Document Numbers](https://github.com/webmonks-technologies/laravel-document-numbers), [Laravel Activity Log](https://github.com/webmonks-technologies/laravel-activitylog), [Laravel Encrypted API Logs](https://github.com/webmonks-technologies/laravel-encrypted-api-logs).
 
 ## License
 

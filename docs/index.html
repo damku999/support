@@ -53,7 +53,7 @@ details>*+*{margin-top:.75rem}
 .about h2{margin-top:2rem}
 .cta{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;font-weight:600;padding:.55rem 1rem;border-radius:.5rem;margin-right:.75rem}
 footer{color:var(--soft);padding-block:3rem}
-</style>
+.compare{overflow-x:auto}.compare table{border-collapse:collapse;width:100%;min-width:34rem}.compare th,.compare td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}</style>
 </head>
 <body>
 <header>
@@ -69,7 +69,7 @@ footer{color:var(--soft);padding-block:3rem}
 </div>
 
 <section><h2>Setup</h2><ol><li><h3>Install</h3><p>Release 1.0 supports Laravel 8 only. Laravel 9 and newer need 1.1 or newer.</p><div class=code><button type=button class=copy>Copy</button><pre tabindex=0><code>composer require webmonks/support</code></pre></div></li></ol></section>
-<section><h2>Usage</h2><details><summary>What is inside</summary><p><code>Console\Command</code>, <code>Database\Migration</code>, <code>Database\PrefixedModel</code>, <code>Database\Seeder</code>, <code>Middleware\VerifyJsonRequest</code>, <code>Providers\PackageServiceProvider</code> and related providers, <code>Routing\RouteRegistrar</code>, <code>Stub</code> and <code>Validation\Rule</code>, all under <code>Webmonks\Support</code>.</p></details><details><summary>Example: a route registrar</summary><div class=code><button type=button class=copy>Copy</button><pre tabindex=0><code>use Webmonks\Support\Routing\RouteRegistrar;
+<section><h2>Why this package</h2><p>Our Laravel Log Viewer needs these base classes on every Laravel version from 8 to 13. The original has a separate release for each Laravel version and stopped at 11.</p><div class=compare tabindex=0><table><thead><tr><td></td><th scope=col>ARCANEDEV/Support</th><th scope=col>This package</th></tr></thead><tbody><tr><th scope=row>Laravel versions</th><td>One per release, up to 11</td><td>8 to 13 in one release</td></tr><tr><th scope=row>Features</th><td>The same base classes</td><td>The same base classes</td></tr></tbody></table></div><p>This package adds no new features. Install it only if you need one release for several Laravel versions.</p></section><section><h2>Usage</h2><details><summary>What is inside</summary><p><code>Console\Command</code>, <code>Database\Migration</code>, <code>Database\PrefixedModel</code>, <code>Database\Seeder</code>, <code>Middleware\VerifyJsonRequest</code>, <code>Providers\PackageServiceProvider</code> and related providers, <code>Routing\RouteRegistrar</code>, <code>Stub</code> and <code>Validation\Rule</code>, all under <code>Webmonks\Support</code>.</p></details><details><summary>Example: a route registrar</summary><div class=code><button type=button class=copy>Copy</button><pre tabindex=0><code>use Webmonks\Support\Routing\RouteRegistrar;
 
 class ReportRoutes extends RouteRegistrar
 {
@@ -79,10 +79,10 @@ class ReportRoutes extends RouteRegistrar
             $this-&gt;get(&#039;/&#039;, [ReportController::class, &#039;index&#039;])-&gt;name(&#039;index&#039;);
         });
     }
-}</code></pre></div></details></section>
+}</code></pre></div></details></section><section><h2>Credits</h2><p>Based on <a href="https://github.com/ARCANEDEV/Support">Support</a> by ARCANEDEV (MIT). Almost all of the code is theirs. WebMonks keeps it working on newer Laravel versions.</p></section>
 
-<section class=about><h2>Built by WebMonks Technologies</h2><p>We have built web apps, mobile apps and SaaS products since 2015, from Ahmedabad, India. Need help with a Laravel project?</p><p><a class=cta href="https://webmonks.in">Visit webmonks.in</a> <a href="mailto:info@webmonks.in">info@webmonks.in</a></p><p>Our other Laravel packages: <a href="https://github.com/damku999/LaraLogViewer">Laravel Log Viewer</a>, <a href="https://github.com/damku999/excptionemail">Exception Email</a>, <a href="https://github.com/damku999/exception-notifier">Exception Notifier</a>, <a href="https://github.com/damku999/laravelodoo">Laravel Odoo</a>, <a href="https://github.com/webmonks-technologies/laravel-2fa">Laravel 2FA</a>, <a href="https://github.com/damku999/laravel-api-modules">Laravel API Modules</a>.</p></section>
-<footer><p>Package PHP requirement: <code>^7.3|^8.0</code>. This package has no tests of its own. It is tested through the Laravel Log Viewer suite, which uses its console, provider and routing classes.</p></footer>
+<section class=about><h2>Built by WebMonks Technologies</h2><p>We have built web apps, mobile apps and SaaS products since 2015, from Ahmedabad, India. Need help with a Laravel project?</p><p><a class=cta href="https://webmonks.in">Visit webmonks.in</a> <a href="mailto:info@webmonks.in">info@webmonks.in</a></p><p>Our other Laravel packages: <a href="https://github.com/damku999/LaraLogViewer">Laravel Log Viewer</a>, <a href="https://github.com/damku999/excptionemail">Exception Email</a>, <a href="https://github.com/damku999/exception-notifier">Exception Notifier</a>, <a href="https://github.com/damku999/laravelodoo">Laravel Odoo</a>, <a href="https://github.com/webmonks-technologies/laravel-2fa">Laravel 2FA</a>, <a href="https://github.com/damku999/laravel-api-modules">Laravel API Modules</a>, <a href="https://github.com/webmonks-technologies/india-toolkit">India Toolkit</a>, <a href="https://github.com/webmonks-technologies/laravel-document-numbers">Laravel Document Numbers</a>, <a href="https://github.com/webmonks-technologies/laravel-activitylog">Laravel Activity Log</a>, <a href="https://github.com/webmonks-technologies/laravel-encrypted-api-logs">Laravel Encrypted API Logs</a>.</p></section>
+<footer><p>Package PHP requirement: <code>^7.3|^8.0</code>. It has a small test suite, and the Laravel Log Viewer suite also uses its console, provider and routing classes.</p></footer>
 </main>
 <script>
 const pick = v => document.querySelectorAll('[data-v]').forEach(el => el.hidden = !el.dataset.v.split(' ').includes(v));
