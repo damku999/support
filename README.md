@@ -4,6 +4,7 @@ Base classes and helpers shared by the Webmonks Laravel packages.
 
 [![Version](https://img.shields.io/packagist/v/webmonks/support.svg?style=flat-square)](https://packagist.org/packages/webmonks/support)
 [![Downloads](https://img.shields.io/packagist/dt/webmonks/support.svg?style=flat-square)](https://packagist.org/packages/webmonks/support)
+[![Stars](https://img.shields.io/github/stars/damku999/support?style=flat-square&label=stars)](https://github.com/damku999/support)
 ![Laravel](https://img.shields.io/badge/Laravel-8%20to%2013-ff2d20?style=flat-square)
 ![PHP](https://img.shields.io/badge/PHP-%5E7.3%7C%5E8.0-777bb4?style=flat-square)
 
